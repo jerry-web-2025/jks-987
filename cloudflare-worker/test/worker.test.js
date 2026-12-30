@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import worker from "../src/index.js";
 
-const origin = "https://jks-987.github.io";
+const origin = "https://jerry-web-2025.github.io";
 
 function makeEnv({ reply = "A generated answer.", limitSuccess = true, aiRun } = {}) {
   return {
@@ -72,6 +72,19 @@ test("supports browser preflight for the approved origin", async () => {
   assert.equal(response.status, 204);
   assert.equal(response.headers.get("Access-Control-Allow-Origin"), origin);
   assert.match(response.headers.get("Access-Control-Allow-Methods"), /POST/);
+});
+
+test("supports browser preflight for the custom domain", async () => {
+  const request = new Request("https://assistant.example/api/chat", {
+    method: "OPTIONS",
+    headers: { Origin: "https://jks987.buildbyjks.com" },
+  });
+  const response = await worker.fetch(request, {
+    ...makeEnv(),
+    ALLOWED_ORIGIN: `${origin},https://jks987.buildbyjks.com`,
+  });
+  assert.equal(response.status, 204);
+  assert.equal(response.headers.get("Access-Control-Allow-Origin"), "https://jks987.buildbyjks.com");
 });
 
 test("rejects empty or invalid histories without calling the model", async () => {

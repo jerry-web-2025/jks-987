@@ -57,7 +57,8 @@ function validMessages(value) {
 
 function requestOrigin(request, env) {
   const origin = request.headers.get("Origin");
-  if (!origin || !env.ALLOWED_ORIGIN || origin !== env.ALLOWED_ORIGIN) {
+  const allowedOrigins = env.ALLOWED_ORIGIN?.split(",").map((value) => value.trim()) ?? [];
+  if (!origin || !allowedOrigins.includes(origin)) {
     return null;
   }
   return origin;
