@@ -8,7 +8,7 @@
     "binding": "AI"
   },
   "vars": {
-    "ALLOWED_ORIGIN": "https://YOUR-USERNAME.github.io"
+    "ALLOWED_ORIGIN": "https://jerry-web-2025.github.io"
   },
   "ratelimits": [
     {
