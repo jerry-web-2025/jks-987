@@ -3,10 +3,12 @@ import { ArrowDownRight, ArrowRight, ArrowUpRight, Menu, X } from "lucide-react"
 import { useState } from "react";
 import { company, navigation } from "../data/site.js";
 
+const companyLogo = `${import.meta.env.BASE_URL}jks-987-logo.png`;
+
 export function BrandLogo({ footer = false }) {
   return (
     <Link className={`brand-logo${footer ? " brand-logo-footer" : ""}`} to="/" aria-label="JKS.987 home">
-      <img src="/jks-987-logo.png" alt="JKS.987" />
+      <img src={companyLogo} alt="JKS.987" />
     </Link>
   );
 }
