@@ -136,11 +136,15 @@ export default function AssistantWidget() {
     const requestMessages = [...recentHistory, { role: "user", content }];
 
     try {
+      const controller = new AbortController();
+      const timeoutId = window.setTimeout(() => controller.abort(), 45000);
       const response = await fetch(`${API_URL}/api/chat`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ messages: requestMessages }),
+        signal: controller.signal,
       });
+      window.clearTimeout(timeoutId);
       const result = await response.json().catch(() => null);
 
       if (!response.ok || typeof result?.reply !== "string" || !result.reply.trim()) {
