@@ -61,7 +61,7 @@ test("answers with the AI binding, system knowledge, and bounded history", async
   }));
   assert.equal(response.status, 200);
   assert.deepEqual(await response.json(), { reply: "We offer web development and more." });
-  assert.equal(model, "@cf/ibm-granite/granite-4.0-h-micro");
+  assert.equal(model, "@cf/meta/llama-3.3-70b-instruct-fp8-fast");
   assert.equal(modelMessages[0].role, "system");
   assert.match(modelMessages[0].content, /Web Development/);
   assert.deepEqual(modelMessages[1], validMessages[0]);

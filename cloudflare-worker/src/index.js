@@ -1,6 +1,6 @@
 import { SYSTEM_PROMPT } from "./knowledge.js";
 
-const MODEL = "@cf/ibm-granite/granite-4.0-h-micro";
+const MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
 const MAX_BODY_BYTES = 12_000;
 const MAX_MESSAGE_LENGTH = 1_500;
 const MAX_HISTORY_LENGTH = 8;
