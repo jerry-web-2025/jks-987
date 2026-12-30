@@ -1,0 +1,32 @@
+{
+  "name": "jks-987",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "overrides": {
+    "ws": "^8.23.1"
+  },
+  "scripts": {
+    "start": "vite",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "worker:dev": "wrangler dev --config cloudflare-worker/wrangler.jsonc",
+    "worker:deploy": "wrangler deploy --config cloudflare-worker/wrangler.jsonc",
+    "test:worker": "node --test cloudflare-worker/test/*.test.js"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.16",
+    "vite": "^6.0.5",
+    "wrangler": "^4.170.0"
+  }
+}
