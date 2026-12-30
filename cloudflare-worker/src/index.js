@@ -1,6 +1,6 @@
 import { SYSTEM_PROMPT } from "./knowledge.js";
 
-const MODEL = "@cf/meta/llama-3.2-11b-vision-instruct";
+const MODEL = "@cf/mistralai/mistral-small-3.1-24b-instruct";
 const MAX_BODY_BYTES = 12_000;
 const MAX_MESSAGE_LENGTH = 1_500;
 const MAX_HISTORY_LENGTH = 8;
